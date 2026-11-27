@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Interactive Root Locus — Browser Edition</title>
+<style>
+:root { color-scheme: light; --ink:#122238; --muted:#5e6b7d; --blue:#2466c9; --deep:#153a75; --bg:#f3f6fa; --line:#d9e1eb; --panel:#fff; --success:#116b59; --purple:#8342a8; --orange:#ad610f; }
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.48 system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif} .header{background:#102e53;color:#fff;padding:19px 24px;border-bottom:4px solid #3678d1}.header h1{font-size:22px;margin:0;font-weight:750;letter-spacing:-.4px}.header p{margin:4px 0 0;color:#d6e4f5;font-size:13px}.shell{max-width:1530px;margin:0 auto;padding:20px;display:grid;grid-template-columns:305px minmax(0,1fr);gap:18px;align-items:start}.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;box-shadow:0 2px 6px #1127440b;overflow:hidden}.panel-head{padding:15px 17px;border-bottom:1px solid var(--line)}.panel-head h2{font-size:16px;margin:0;font-weight:730}.panel-body{padding:16px}.field-label{font-size:12px;font-weight:700;display:block;margin-bottom:6px;color:#34465d}.pair-head{display:flex;align-items:center;justify-content:space-between;margin:12px 0 8px}.pair-head strong{font-size:13px}.pair-head button{border:1px solid #c4d7ec;background:#f4f9ff;color:#1452a3;border-radius:7px;cursor:pointer;font-size:12px;padding:5px 8px;font-weight:650}.pair-row{display:flex;align-items:center;gap:7px;margin-bottom:7px}.pair-row span{min-width:19px;font-size:12px;color:var(--muted);text-align:center}.pair-row input{flex:1;min-width:0}.pair-row button{border:0;background:#f7eaea;color:#8a3340;border-radius:7px;width:29px;height:31px;cursor:pointer;font-size:17px}input{width:100%;font:inherit;padding:9px 10px;background:#fff;color:var(--ink);border-radius:7px;border:1px solid #c7d2df;outline:none}input:focus{border-color:#4088e3;box-shadow:0 0 0 2px #4088e323}.field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}.btn-row{display:flex;gap:8px;margin-top:15px;flex-wrap:wrap}.btn{border:1px solid #c6d2e1;border-radius:8px;background:#fff;color:var(--ink);padding:9px 12px;font-weight:700;cursor:pointer}.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff;flex:1}.btn:disabled{opacity:.5;cursor:default}.btn:hover:not(:disabled){filter:brightness(.96)}.hint{color:var(--muted);font-size:12px;margin:10px 0 0}.error{display:none;margin-top:12px;padding:10px;border:1px solid #efa9ab;border-radius:8px;background:#fff2f2;color:#9d2432;white-space:pre-wrap}.error.show{display:block}.right{min-width:0;display:flex;flex-direction:column;gap:15px}.canvas-head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;padding:13px 17px 0}.canvas-head h2{font-size:16px;margin:0}.canvas-head p{color:var(--muted);font-size:12px;margin:3px 0 0}.plot-actions{display:flex;gap:7px}.plot-actions button{font-size:12px;padding:7px 10px}.plot-frame{position:relative;margin:0 11px 5px;touch-action:pan-y}.plot-frame canvas{width:100%;height:530px;display:block;cursor:crosshair}.tooltip{position:absolute;pointer-events:none;display:none;background:#162e4aed;color:#fff;border-radius:7px;padding:7px 10px;font-size:12px;box-shadow:0 3px 14px #0003;white-space:nowrap;z-index:3}.legend{display:flex;align-items:center;justify-content:center;gap:17px;flex-wrap:wrap;font-size:12px;padding:0 12px 14px;color:#44556e}.leg{display:inline-flex;align-items:center;gap:6px}.key{width:15px;height:3px;background:#286ed8;display:inline-block}.x{color:#ca3c4c;font-size:18px;font-weight:bold;line-height:0}.circle{width:11px;height:11px;border:2px solid #138868;border-radius:50%}.square{width:10px;height:10px;background:#e0a122;border:1px solid #9e6914}.diamond{width:9px;height:9px;background:#8845a7;transform:rotate(45deg)}.results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.result{background:#fff;border:1px solid var(--line);border-radius:11px;padding:15px;min-width:0}.result h3{font-size:12px;text-transform:uppercase;color:#64748b;letter-spacing:.5px;margin:0 0 9px}.result p{margin:5px 0;overflow-wrap:anywhere}.result strong{color:#183a70}.empty{color:#738298}.status{border:1px solid #c5dfd7;background:#eef8f4;color:#1b6554;border-radius:8px;padding:9px 12px;font-size:12px;margin:0 16px 12px}.status.off{border-color:#e8d8ad;background:#fffaea;color:#795a1c}.footer{max-width:1530px;padding:0 20px 25px;margin:0 auto;color:#687a90;font-size:12px}.small{font-size:12px;color:var(--muted)}code{background:#edf1f6;border-radius:3px;padding:1px 4px}.section-note{font-size:12px;color:#67788f;margin-top:12px}a{color:var(--blue)}@media (max-width:980px){.shell{grid-template-columns:1fr}.results{grid-template-columns:1fr 1fr}.plot-frame canvas{height:450px}}@media (max-width:590px){.shell{padding:10px;gap:10px}.header{padding:15px}.results{grid-template-columns:1fr}.plot-frame canvas{height:385px}.legend{gap:9px;font-size:11px}.field-row{grid-template-columns:1fr 1fr}}@media print {.shell{grid-template-columns:1fr}.header{color:#000;background:#fff}.plot-frame canvas{height:470px}.btn,.plot-actions{display:none}}
+</style>
+</head>
+<body>
+<header class="header"><h1>Interactive Root Locus</h1><p>Browser edition · No Octave installation or internet connection required · Continuous-time unity negative feedback</p></header>
+<main class="shell">
+<section class="panel" aria-label="Transfer function settings">
+<div class="panel-head"><h2>1. Define the open-loop system</h2></div>
+<div class="panel-body">
+<p class="small" style="margin:0 0 12px">G(s) = A &prod;(s − z<sub>i</sub>) / &prod;(s − p<sub>i</sub>)</p>
+<div class="pair-head"><strong>Open-loop poles</strong><button id="addPole" type="button">+ Add pole</button></div>
+<div id="poles"></div>
+<div class="pair-head"><strong>Open-loop zeros</strong><button id="addZero" type="button">+ Add zero</button></div>
+<div id="zeros"><span class="small">None (add if needed)</span></div>
+<div class="field-row">
+<label><span class="field-label">Multiplier A (&gt; 0)</span><input id="gainA" type="number" step="any" min="0" value="1" /></label>
+<label><span class="field-label">Maximum K</span><input id="gainMax" type="number" step="any" min="0" value="25" /></label>
+</div>
+<div class="btn-row"><button class="btn primary" type="button" id="draw">Draw root locus</button><button class="btn" type="button" id="example">Load example</button></div>
+<p class="hint">Enter poles/zeros one by one: <code>-2</code>, <code>-1+2i</code>, <code>-1-2i</code>. Complex values must occur as conjugate pairs.</p>
+<div id="error" role="alert" class="error"></div>
+<div class="section-note">Each plotted point satisfies <strong>D(s) + K A N(s) = 0</strong> for K ≥ 0. The maximum gain controls how far the branches are plotted.</div>
+</div>
+</section>
+<div class="right">
+<section class="panel">
+<div class="canvas-head"><div><h2>2. Root-locus graph</h2><p>Move the mouse over a branch; left-click to select s and K.</p></div><div class="plot-actions"><button class="btn" type="button" id="resume">Resume selection</button><button class="btn" type="button" id="fit">Fit graph</button></div></div>
+<div class="plot-frame" id="plotFrame"><canvas id="plot" tabindex="0" role="img" aria-label="Interactive root locus with poles, zeros, break points and asymptotes"></canvas><div id="tooltip" class="tooltip"></div></div>
+<div class="legend"><span class="leg"><i class="key"></i> Root locus</span><span class="leg"><i class="x">×</i> Poles</span><span class="leg"><i class="circle"></i> Zeros</span><span class="leg"><i class="square"></i> Break points</span><span class="leg"><i class="diamond"></i> Centroid</span></div>
+<div id="status" class="status">Click a locus branch to inspect a closed-loop pole and its gain K. Press Enter to end selection.</div>
+</section>
+<div class="results">
+<section class="result"><h3>Asymptotes</h3><div id="asymResults" class="empty">Draw the graph to calculate.</div></section>
+<section class="result"><h3>Breakaway / break-in</h3><div id="breakResults" class="empty">Draw the graph to calculate.</div></section>
+<section class="result"><h3>Selected root-locus point</h3><div id="pointResults" class="empty">Click near a blue branch.</div></section>
+</div>
+</div>
+</main>
+<div class="footer">This file runs locally in modern browsers. Enter ends mouse selection; web browsers do not generally allow a page to close its own tab. For educational and engineering analysis; high-order or ill-conditioned transfer functions may require independent numerical verification.</div>
+<script>
+'use strict';
+// Completely self-contained: no JavaScript libraries, network requests or external assets.
+const $ = id => document.getElementById(id);
+const canvas = $('plot'), ctx = canvas.getContext('2d');
+let model = null, selected = null, hoverPoint = null, selectionEnabled = true, viewport = null;
+const EPS = 1e-11;
+const c = (re=0,im=0) => ({re,im});
+const add = (a,b) => c(a.re+b.re,a.im+b.im);
+const sub = (a,b) => c(a.re-b.re,a.im-b.im);
+const mul = (a,b) => c(a.re*b.re-a.im*b.im,a.re*b.im+a.im*b.re);
+const scale = (a,k) => c(a.re*k,a.im*k);
+const div = (a,b) => { const d=b.re*b.re+b.im*b.im; return c((a.re*b.re+a.im*b.im)/d,(a.im*b.re-a.re*b.im)/d); };
+const abs = z => Math.hypot(z.re,z.im);
+const sqrDist = (a,b) => (a.re-b.re)**2+(a.im-b.im)**2;
+const finiteComplex = z => Number.isFinite(z.re)&&Number.isFinite(z.im);
+function parseComplex(text){
+ let v = text.trim().replace(/\s+/g,'').replace(/j/gi,'i');
+ if(v.startsWith('(')&&v.endsWith(')')) v=v.slice(1,-1);
+ if(!v) throw Error('A pole/zero input is blank.');
+ if(!v.includes('i')) { const n=Number(v); if(!Number.isFinite(n)) throw Error('Invalid number: '+text); return c(n); }
+ if(!v.endsWith('i')||v.indexOf('i')!==v.length-1) throw Error('Invalid complex number: '+text);
+ v=v.slice(0,-1);
+ let split=-1; for(let j=1;j<v.length;j++){if((v[j]==='+'||v[j]==='-')&&v[j-1]!=='e'&&v[j-1]!=='E')split=j;}
+ const realText=split<0?'0':v.slice(0,split), imagText=split<0?v:v.slice(split);
+ const re=Number(realText), im= imagText==='+'||imagText===''?1:imagText==='-'?-1:Number(imagText);
+ if(!Number.isFinite(re)||!Number.isFinite(im)) throw Error('Invalid complex number: '+text);
+ return c(re,im);
+}
+function polyRootsGiven(roots){let coeff=[c(1)];for(const root of roots){const next=Array.from({length:coeff.length+1},()=>c());for(let j=0;j<coeff.length;j++){ next[j]=add(next[j],coeff[j]);next[j+1]=sub(next[j+1],mul(coeff[j],root)); }coeff=next;}const max=Math.max(1,...coeff.map(abs));if(coeff.some(z=>Math.abs(z.im)>1e-8*max))throw Error('Complex poles and zeros must be entered in conjugate pairs.');return coeff.map(z=>z.re);}
+function pd(p){ const n=p.length-1;return n<1?[0]:p.slice(0,-1).map((v,i)=>v*(n-i)); }
+function pm(a,b){const r=new Array(a.length+b.length-1).fill(0);for(let i=0;i<a.length;i++)for(let j=0;j<b.length;j++)r[i+j]+=a[i]*b[j];return r;}
+function psub(a,b){const n=Math.max(a.length,b.length),r=[];for(let j=0;j<n;j++)r.push((a[j-(n-a.length)]??0)-(b[j-(n-b.length)]??0));while(r.length>1&&Math.abs(r[0])<1e-13*Math.max(1,...r.map(Math.abs)))r.shift();return r;}
+function evalPoly(coeff,z){let v=c(coeff[0]);for(let i=1;i<coeff.length;i++)v=add(mul(v,z),c(coeff[i]));return v;}
+function polyAddGain(D,N,k){const n=D.length;const result=D.slice();const shift=n-N.length;for(let i=0;i<N.length;i++)result[i+shift]+=k*N[i];return result;}
+function complexSqrt(z){let m=abs(z);return c(Math.sqrt(Math.max(0,(m+z.re)/2)),Math.sign(z.im||1)*Math.sqrt(Math.max(0,(m-z.re)/2)));}
+function solvePoly(realCoeff){
+ const coeff=realCoeff.slice();const n=coeff.length-1;
+ if(n<1)return [];
+ const lead=coeff[0];if(!Number.isFinite(lead)||Math.abs(lead)<1e-300)throw Error('Invalid characteristic polynomial.');
+ if(n===1)return [c(-coeff[1]/lead)];
+ if(n===2){const a=lead,b=coeff[1],d=coeff[2],root=complexSqrt(c(b*b-4*a*d));return [scale(add(c(-b),root),1/(2*a)),scale(sub(c(-b),root),1/(2*a))];}
+ // Monic variable scaling avoids huge coefficients at large gains.
+ const monic=coeff.map(v=>v/lead);
+ let radius=1;for(let j=1;j<=n;j++){const a=Math.abs(monic[j]);if(a>0)radius=Math.max(radius,Math.pow(a,1/j));}
+ let q=monic.map((v,j)=>v/Math.pow(radius,j));
+ let roots=Array.from({length:n},(_,i)=>{const theta=2*Math.PI*(i+0.23)/n;const r=0.9+0.07*(i%3);return c(r*Math.cos(theta),r*Math.sin(theta));});
+ let best=roots;
+ for(let trial=0;trial<2;trial++){
+  if(trial===1)roots=Array.from({length:n},(_,i)=>{const th=2*Math.PI*(i+0.37)/n;return c((0.75+0.10*(i%3))*Math.cos(th),(0.75+0.10*(i%3))*Math.sin(th));});
+  let lastChange=Infinity;
+  for(let iter=0;iter<230;iter++){
+   let change=0;
+   const old=roots.map(z=>c(z.re,z.im));
+   for(let i=0;i<n;i++){
+    let denom=c(1);for(let j=0;j<n;j++)if(j!==i)denom=mul(denom,sub(old[i],old[j]));
+    if(abs(denom)<1e-25)denom=add(denom,c(1e-13,1e-13));
+    const delta=div(evalPoly(q,old[i]),denom);
+    // Damped corrections help prevent blowups for ill-conditioned problems.
+    let step=delta;if(abs(step)>4)step=scale(step,4/abs(step));
+    roots[i]=sub(old[i],step);change=Math.max(change,abs(step));
+   }
+   lastChange=change;
+   if(change<2e-12)break;
+   if(!roots.every(finiteComplex))break;
+  }
+  if(roots.every(finiteComplex)&&lastChange<1e-6){best=roots;break;}
+  if(roots.every(finiteComplex))best=roots;
+ }
+ const unscaled=best.map(z=>scale(z,radius));
+ if(!unscaled.every(finiteComplex))throw Error('Numerical root solver failed. Try a smaller maximum gain or lower-order system.');
+ return unscaled;
+}
+function assignNearest(prev, roots){
+ const n=prev.length;
+ // Exact global minimum-distance assignment via dynamic programming, n <= 9.
+ const size=1<<n; const dp=Array(size).fill(Infinity), parent=Array(size).fill(null);dp[0]=0;
+ for(let mask=0;mask<size;mask++){
+  const i=popcount(mask);if(i===n||!Number.isFinite(dp[mask]))continue;
+  for(let j=0;j<n;j++)if(!(mask&(1<<j))){const next=mask|(1<<j);const d=sqrDist(prev[i],roots[j]);const cost=dp[mask]+d;if(cost<dp[next]){dp[next]=cost;parent[next]=[mask,j];}}
+ }
+ const ans=Array(n);let mask=size-1;for(let i=n-1;i>=0;i--){const old=parent[mask];ans[i]=roots[old[1]];mask=old[0];}return ans;
+}
+function popcount(n){let i=0;while(n){n&=(n-1);i++;}return i;}
+function getGainSteps(kmax){
+ const ks=[0];for(let i=0;i<=135;i++)ks.push(kmax*Math.pow(10,-5+5*i/135));
+ for(let i=1;i<=120;i++)ks.push(kmax*i/120);
+ return Array.from(new Set(ks.map(k=>Number(k.toPrecision(13))))).sort((a,b)=>a-b);
+}
+function computeBreaks(D,N){
+ const F=psub(pm(pd(D),N),pm(D,pd(N)));let candidates=solvePoly(F), out=[];
+ for(const z of candidates){if(Math.abs(z.im)>3e-6*Math.max(1,Math.abs(z.re)))continue;
+  const s=z.re;if(out.some(v=>Math.abs(v.s-s)<1e-5*Math.max(1,Math.abs(s))))continue;
+  const nv=evalPoly(N,c(s)).re,dv=evalPoly(D,c(s)).re;
+  if(Math.abs(nv)<1e-10*Math.max(1,...N.map(Math.abs))*Math.max(1,Math.abs(s))**(N.length-1))continue;
+  const k=-dv/nv;if(!Number.isFinite(k)||k<=1e-8)continue;
+  // Real-axis rule: odd number of real poles and zeros strictly to the right.
+  const realRoots=modelInputs.poles.concat(modelInputs.zeros).filter(p=>Math.abs(p.im)<1e-7&&p.re>s+1e-7*Math.max(1,Math.abs(s)));
+  if(realRoots.length%2!==1)continue;
+  const h=Math.max(1e-4,1e-3*Math.max(1,Math.abs(s)));
+  const kl=-evalPoly(D,c(s-h)).re/evalPoly(N,c(s-h)).re;
+  const kr=-evalPoly(D,c(s+h)).re/evalPoly(N,c(s+h)).re;
+  const tol=1e-8*Math.max(1,Math.abs(k));
+  const kind=(kl<k-tol&&kr<k-tol)?'Breakaway':((kl>k+tol&&kr>k+tol)?'Break-in':'Multiple-root point');
+  out.push({s,k,kind});
+ }
+ return out.sort((a,b)=>a.s-b.s);
+}
+let modelInputs={poles:[],zeros:[]};
+function compute(){
+ const poles=getEntries('poles').map(parseComplex), zeros=getEntries('zeros').map(parseComplex);
+ const A=Number($('gainA').value), kmax=Number($('gainMax').value);
+ if(poles.length<1)throw Error('Enter at least one open-loop pole.');
+ if(poles.length>9)throw Error('This browser version supports up to 9 poles.');
+ if(zeros.length>poles.length)throw Error('The number of zeros must not exceed the number of poles.');
+ if(!Number.isFinite(A)||A<=0)throw Error('The multiplier A must be positive.');
+ if(!Number.isFinite(kmax)||kmax<=0)throw Error('Maximum K must be positive.');
+ // Explicitly remove near-identical pole-zero cancellations.
+ const ps=poles.slice(), zs=zeros.slice();let cancel=0;
+ for(let j=zs.length-1;j>=0;j--){const index=ps.findIndex(p=>abs(sub(p,zs[j]))<=1e-8*Math.max(1,abs(p),abs(zs[j])));if(index>=0){ps.splice(index,1);zs.splice(j,1);cancel++;}}
+ if(!ps.length)throw Error('All poles and zeros cancel. There is no nontrivial root locus.');
+ let D=polyRootsGiven(ps), N=polyRootsGiven(zs).map(x=>x*A);
+ modelInputs={poles:ps,zeros:zs};
+ const m=ps.length,n=zs.length, na=m-n;
+ const sigma=na? (ps.reduce((t,p)=>t+p.re,0)-zs.reduce((t,z)=>t+z.re,0))/na:null;
+ const angles=Array.from({length:na},(_,j)=>(2*j+1)*180/na);
+ const breaks=computeBreaks(D,N);
+ const ks=getGainSteps(kmax), trajectories=Array.from({length:m},()=>[]);
+ let prev=ps;
+ for(const k of ks){let roots=k===0?ps:solvePoly(polyAddGain(D,N,k));roots=k===0?roots:assignNearest(prev,roots);for(let i=0;i<m;i++)trajectories[i].push({s:roots[i],k});prev=roots;}
+ return {poles:ps,zeros:zs,D,N,A,kmax,sigma,angles,breaks,trajectories,ks,cancel};
+}
+function formatNumber(x,d=5){if(!Number.isFinite(x))return 'n/a';if(Math.abs(x)<1e-12)return '0';return Number(x.toPrecision(d)).toString();}
+function formatS(s){return formatNumber(s.re,7)+(s.im<0?' − j':' + j')+formatNumber(Math.abs(s.im),7);}
+function addEntry(kind,val=''){
+ const parent=$(kind);const empty=parent.querySelector(':scope > .small');if(empty)empty.remove();
+ const row=document.createElement('div');row.className='pair-row';
+ const label=document.createElement('span');const input=document.createElement('input');input.value=val;input.type='text';input.spellcheck=false;input.setAttribute('aria-label',kind.slice(0,-1)+' value');
+ const del=document.createElement('button');del.type='button';del.textContent='×';del.title='Remove this '+kind.slice(0,-1);del.onclick=()=>{row.remove();renumber(kind);if(kind==='zeros'&&!parent.children.length){const note=document.createElement('span');note.className='small';note.textContent='None (add if needed)';parent.append(note);}};
+ row.append(label,input,del);parent.append(row);renumber(kind);
+}
+function renumber(kind){Array.from($(kind).querySelectorAll('.pair-row')).forEach((row,i)=>{row.querySelector('span').textContent=(i+1)+'.';row.querySelector('input').setAttribute('aria-label',kind==='poles'?`Pole ${i+1}`:`Zero ${i+1}`);});}
+function getEntries(kind){return Array.from($(kind).querySelectorAll('input')).map(inp=>inp.value);}
+function loadExample(){ $('poles').replaceChildren();$('zeros').replaceChildren();addEntry('poles','-1+1i');addEntry('poles','-1-1i');addEntry('zeros','-3');$('gainA').value='1';$('gainMax').value='25';}
+function niceStep(x){const p=Math.pow(10,Math.floor(Math.log10(x)));const v=x/p;return (v<=1?1:v<=2?2:v<=5?5:10)*p;}
+function buildViewport(){
+ const b=canvas.getBoundingClientRect(),w=b.width,h=b.height;
+ const pad={l:68,r:24,t:27,b:52}; const pw=w-pad.l-pad.r,ph=h-pad.t-pad.b;
+ const all=[];
+ for(const tr of model.trajectories)for(const p of tr)if(finiteComplex(p.s))all.push(p.s);
+ all.push(...model.poles,...model.zeros);
+ if(model.sigma!==null)all.push(c(model.sigma,0));
+ for(const b of model.breaks)all.push(c(b.s,0));
+ let minx=Math.min(...all.map(s=>s.re)),maxx=Math.max(...all.map(s=>s.re));
+ let miny=Math.min(...all.map(s=>s.im)),maxy=Math.max(...all.map(s=>s.im));
+ // Keep the origin on-screen when reasonably close; do not let a distant origin ruin scale.
+ const base=Math.max(1,maxx-minx,maxy-miny);
+ if(minx>-0.05*base&&minx<0.25*base)minx=Math.min(minx,0);
+ if(maxx<0.05*base&&maxx>-0.25*base)maxx=Math.max(maxx,0);
+ if(miny>-0.05*base&&miny<0.25*base)miny=Math.min(miny,0);
+ if(maxy<0.05*base&&maxy>-0.25*base)maxy=Math.max(maxy,0);
+ let rx=Math.max(2,maxx-minx)*1.18,ry=Math.max(2,maxy-miny)*1.24;
+ const centerx=(maxx+minx)/2,centery=(maxy+miny)/2;
+ const units=Math.max(rx/pw,ry/ph);
+ return {w,h,pad,pw,ph,minx:centerx-units*pw/2,maxx:centerx+units*pw/2,miny:centery-units*ph/2,maxy:centery+units*ph/2,units};
+}
+const toXY=(z,v=viewport)=>({x:v.pad.l+(z.re-v.minx)/v.units,y:v.pad.t+(v.maxy-z.im)/v.units});
+const fromXY=(x,y,v=viewport)=>c(v.minx+(x-v.pad.l)*v.units,v.maxy-(y-v.pad.t)*v.units);
+function line(x,y,x2,y2){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x2,y2);ctx.stroke();}
+function draw(){
+ if(!model)return;
+ const box=canvas.getBoundingClientRect(),dpr=Math.min(2.5,window.devicePixelRatio||1);
+ canvas.width=Math.round(box.width*dpr);canvas.height=Math.round(box.height*dpr);
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+ viewport=buildViewport();const v=viewport;
+ ctx.fillStyle='#fff';ctx.fillRect(0,0,v.w,v.h);
+ // Grid and numeric axes.
+ ctx.save();ctx.beginPath();ctx.rect(v.pad.l,v.pad.t,v.pw,v.ph);ctx.clip();
+ const tick=niceStep(v.units*75);
+ ctx.lineWidth=1;ctx.font='11px system-ui, sans-serif';
+ for(let x=Math.ceil(v.minx/tick)*tick;x<=v.maxx+tick*1e-8;x+=tick){const px=toXY(c(x,0)).x;ctx.strokeStyle=Math.abs(x)<tick*1e-4?'#9faebe':'#edf1f5';line(px,v.pad.t,px,v.pad.t+v.ph);}
+ for(let y=Math.ceil(v.miny/tick)*tick;y<=v.maxy+tick*1e-8;y+=tick){const py=toXY(c(0,y)).y;ctx.strokeStyle=Math.abs(y)<tick*1e-4?'#9faebe':'#edf1f5';line(v.pad.l,py,v.pad.l+v.pw,py);}
+ // Asymptote rays.
+ if(model.sigma!==null){for(const a of model.angles){const rad=a*Math.PI/180,dx=Math.cos(rad),dy=Math.sin(rad),p=c(model.sigma,0),limits=[];
+ if(Math.abs(dx)>1e-12) {const t1=(v.minx-p.re)/dx,t2=(v.maxx-p.re)/dx;if(t1>0)limits.push(t1);if(t2>0)limits.push(t2);}
+ if(Math.abs(dy)>1e-12) {const t1=(v.miny-p.im)/dy,t2=(v.maxy-p.im)/dy;if(t1>0)limits.push(t1);if(t2>0)limits.push(t2);}
+ const t=Math.min(...limits);if(!Number.isFinite(t))continue;
+ const start=toXY(p),end=toXY(c(p.re+dx*t,p.im+dy*t));ctx.setLineDash([7,5]);ctx.lineWidth=1.3;ctx.strokeStyle='#9e7fbd';line(start.x,start.y,end.x,end.y);ctx.setLineDash([]);
+ const at=toXY(c(p.re+dx*t*0.7,p.im+dy*t*0.7));ctx.font='11px system-ui';ctx.fillStyle='#78569a';ctx.fillText(formatNumber(a,4)+'°',at.x+5,at.y-6);
+ }}
+ // Root-locus branches.
+ ctx.strokeStyle='#2368cb';ctx.lineWidth=2.1;ctx.lineJoin='round';
+ for(const traj of model.trajectories){ctx.beginPath();let begun=false;for(const point of traj){if(!finiteComplex(point.s))continue;const xy=toXY(point.s);if(!begun){ctx.moveTo(xy.x,xy.y);begun=true;}else ctx.lineTo(xy.x,xy.y);}ctx.stroke();}
+ // Break points: yellow square + concise annotation.
+ for(const b of model.breaks){const xy=toXY(c(b.s));ctx.fillStyle='#f3be49';ctx.strokeStyle='#9b6216';ctx.lineWidth=1.4;ctx.fillRect(xy.x-5,xy.y-5,10,10);ctx.strokeRect(xy.x-5,xy.y-5,10,10);ctx.fillStyle='#77501f';ctx.textAlign=(xy.x-v.pad.l>140)?'right':'left';const lx=(ctx.textAlign==='right')?xy.x-10:xy.x+10;ctx.font='bold 11px system-ui';ctx.fillText(b.kind,lx,xy.y-14);ctx.font='11px system-ui';ctx.fillText('s='+formatNumber(b.s,5)+', K='+formatNumber(b.k,5),lx,xy.y-1);ctx.textAlign='left';}
+ // Center of asymptotes.
+ if(model.sigma!==null){const xy=toXY(c(model.sigma));ctx.save();ctx.translate(xy.x,xy.y);ctx.rotate(Math.PI/4);ctx.fillStyle='#854cad';ctx.fillRect(-5,-5,10,10);ctx.restore();ctx.fillStyle='#8342a8';ctx.font='11px system-ui';ctx.fillText('σ='+formatNumber(model.sigma,5),xy.x+9,xy.y+17);}
+ // Zeros: hollow circles.
+ for(const z of model.zeros){const p=toXY(z);ctx.beginPath();ctx.arc(p.x,p.y,5.3,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();ctx.strokeStyle='#128b6b';ctx.lineWidth=2.6;ctx.stroke();}
+ // Poles: red crosses.
+ for(const z of model.poles){const p=toXY(z);ctx.strokeStyle='#c94250';ctx.lineWidth=2.4;line(p.x-5,p.y-5,p.x+5,p.y+5);line(p.x-5,p.y+5,p.x+5,p.y-5);}
+ // Persistent selection and temporary hover point.
+ if(hoverPoint&&selectionEnabled){const pt=toXY(hoverPoint.s);ctx.beginPath();ctx.arc(pt.x,pt.y,6,0,2*Math.PI);ctx.strokeStyle='#24384e';ctx.lineWidth=1.5;ctx.stroke();}
+ if(selected){const pt=toXY(selected.s);ctx.beginPath();ctx.arc(pt.x,pt.y,6,0,2*Math.PI);ctx.fillStyle='#ffc04d';ctx.fill();ctx.strokeStyle='#182b42';ctx.lineWidth=1.8;ctx.stroke();}
+ ctx.restore();
+ // Axis labels and ticks outside clipped area.
+ ctx.font='11px system-ui';ctx.fillStyle='#53647b';ctx.textAlign='center';
+ for(let x=Math.ceil(v.minx/tick)*tick;x<=v.maxx+1e-8*tick;x+=tick){const px=toXY(c(x,0)).x;ctx.fillText(formatNumber(x,5),px,v.pad.t+v.ph+17);}
+ ctx.textAlign='right';for(let y=Math.ceil(v.miny/tick)*tick;y<=v.maxy+1e-8*tick;y+=tick){const py=toXY(c(0,y)).y;ctx.fillText(formatNumber(y,5),v.pad.l-8,py+4);}
+ ctx.textAlign='center';ctx.font='12px system-ui';ctx.fillText('Real(s)',v.pad.l+v.pw/2,v.h-9);
+ ctx.save();ctx.translate(17,v.pad.t+v.ph/2);ctx.rotate(-Math.PI/2);ctx.fillText('Imag(s)',0,0);ctx.restore();
+ ctx.strokeStyle='#c3cedb';ctx.lineWidth=1;ctx.strokeRect(v.pad.l,v.pad.t,v.pw,v.ph);
+}
+function nearestPoint(x,y){
+ if(!model||!viewport)return null;
+ let best=null,d2min=Infinity;
+ for(const trajectory of model.trajectories){for(let i=1;i<trajectory.length;i++){
+  const a=trajectory[i-1],b=trajectory[i];if(!finiteComplex(a.s)||!finiteComplex(b.s))continue;
+  const pa=toXY(a.s),pb=toXY(b.s);const dx=pb.x-pa.x,dy=pb.y-pa.y;
+  const t=Math.max(0,Math.min(1,((x-pa.x)*dx+(y-pa.y)*dy)/Math.max(1e-20,dx*dx+dy*dy)));
+  const px=pa.x+t*dx,py=pa.y+t*dy,d=(x-px)**2+(y-py)**2;
+  if(d<d2min){d2min=d;const k=a.k+(b.k-a.k)*t;best={k,approx:c(a.s.re+t*(b.s.re-a.s.re),a.s.im+t*(b.s.im-a.s.im)),distance:Math.sqrt(d)};}
+ }}
+ if(!best||best.distance>18)return null;
+ const roots=solvePoly(polyAddGain(model.D,model.N,best.k));let s=roots[0];for(const r of roots)if(sqrDist(r,best.approx)<sqrDist(s,best.approx))s=r;
+ return {s,k:best.k,distance:best.distance};
+}
+function mouseLocation(e){const b=canvas.getBoundingClientRect();return {x:e.clientX-b.left,y:e.clientY-b.top};}
+function setStatus(text,off=false){$('status').textContent=text;$('status').classList.toggle('off',off);}
+function fillResults(){
+ if(!model)return;
+ $('asymResults').innerHTML=model.angles.length? `<p><strong>Count:</strong> ${model.angles.length}</p><p><strong>Centroid σ<sub>a</sub>:</strong> ${formatNumber(model.sigma,9)}</p><p><strong>Angles:</strong> ${model.angles.map(x=>formatNumber(x,7)+'°').join(', ')}</p>`:'<p>No asymptotes (equal number of poles and zeros).</p>';
+ $('breakResults').innerHTML=model.breaks.length?model.breaks.map(b=>`<p><strong>${b.kind}</strong><br>s = ${formatNumber(b.s,9)}<br>K = ${formatNumber(b.k,9)}</p>`).join(''):'<p>No positive-gain real-axis break points.</p>';
+ if(model.cancel)$('breakResults').innerHTML+=`<p class="small">${model.cancel} pole-zero cancellation(s) removed.</p>`;
+ updateSelection();
+}
+function updateSelection(){$('pointResults').innerHTML=selected?`<p><strong>s = ${formatS(selected.s)}</strong></p><p><strong>K = ${formatNumber(selected.k,10)}</strong></p><p class="small">Closed-loop pole of D(s) + K A N(s) = 0</p>`:'<p class="empty">Click near a blue root-locus branch.</p>';}
+function handleDraw(){
+ $('error').classList.remove('show');$('tooltip').style.display='none';
+ try{const newModel=compute();model=newModel;selected=null;hoverPoint=null;selectionEnabled=true;setStatus('Move the pointer over a blue branch; click to inspect s and K. Press Enter to end selection.');fillResults();draw();}
+ catch(e){$('error').textContent=e.message;$('error').classList.add('show');console.error(e);}
+}
+$('addPole').onclick=()=>addEntry('poles');$('addZero').onclick=()=>addEntry('zeros');
+$('example').onclick=()=>{loadExample();handleDraw();};$('draw').onclick=handleDraw;
+$('resume').onclick=()=>{selectionEnabled=true;setStatus('Selection resumed. Click near a blue branch; press Enter to end selection.');draw();};
+$('fit').onclick=()=>draw();
+canvas.addEventListener('mousemove',e=>{if(!selectionEnabled||!model)return;const pos=mouseLocation(e);try{hoverPoint=nearestPoint(pos.x,pos.y);}catch{hoverPoint=null;}
+ const tip=$('tooltip');if(hoverPoint){tip.style.display='block';tip.textContent='s = '+formatS(hoverPoint.s)+'  |  K = '+formatNumber(hoverPoint.k,8);const rw=canvas.getBoundingClientRect().width;tip.style.left=Math.min(Math.max(5,pos.x+13),Math.max(5,rw-280))+'px';tip.style.top=Math.max(6,pos.y-45)+'px';}else tip.style.display='none';draw();});
+canvas.addEventListener('mouseleave',()=>{hoverPoint=null;$('tooltip').style.display='none';if(model)draw();});
+canvas.addEventListener('click',e=>{if(!selectionEnabled||!model)return;const pos=mouseLocation(e);try{const point=nearestPoint(pos.x,pos.y);if(!point){setStatus('Click closer to a blue root-locus branch.');return;}selected=point;updateSelection();setStatus('Selected s = '+formatS(point.s)+'; K = '+formatNumber(point.k,10)+'. Press Enter to end selection.');draw();}catch(err){setStatus('Unable to refine this point. Try another position.');console.error(err);}});
+window.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const tag=document.activeElement?.tagName;if(tag==='INPUT'){e.preventDefault();handleDraw();return;}if(selectionEnabled&&model){selectionEnabled=false;hoverPoint=null;$('tooltip').style.display='none';setStatus('Selection ended by Enter. Click “Resume selection” to inspect more points.',true);draw();}});
+let resizeTimer;window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(model)draw();},100);});
+loadExample();handleDraw();
+</script>
+</body>
+</html>
